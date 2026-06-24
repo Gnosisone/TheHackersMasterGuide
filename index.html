@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ethical Operator — Complete Penetration Testing Series</title>
+<style>
+:root {
+  --bg: #0D1117;
+  --card: #161B22;
+  --card2: #1c2330;
+  --line: #30363d;
+  --purple: #6A0DAD;
+  --purple-lt: #B57EDC;
+  --green: #7EE787;
+  --gray: #C9D1D9;
+  --white: #F0F3F8;
+  --muted: #8b949e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--gray);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  background-image:
+    radial-gradient(900px 480px at 50% -8%, rgba(106,13,173,.18), transparent 70%);
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,17,23,.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 56px;
+}
+.nav-brand {
+  font-family: "Consolas", monospace;
+  color: var(--green);
+  font-size: .9rem;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 1.6rem; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .88rem;
+  transition: color .15s;
+}
+.nav-links a:hover { color: var(--white); }
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 80px 1.5rem 60px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.eyebrow {
+  font-family: "Consolas", monospace;
+  color: var(--green);
+  letter-spacing: 3px;
+  font-size: .8rem;
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: "Consolas", "DejaVu Sans Mono", monospace;
+  color: var(--white);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  margin-bottom: .5rem;
+}
+.hero .subtitle {
+  font-family: "Consolas", monospace;
+  color: var(--purple-lt);
+  font-size: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+.hero .byline {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: 2rem;
+}
+.badge-row {
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+  margin-bottom: 2.4rem;
+}
+.badge {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 4px 14px;
+  font-size: .78rem;
+  font-family: "Consolas", monospace;
+  color: var(--purple-lt);
+}
+.btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  padding: 11px 28px;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter .15s, transform .1s;
+}
+.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn-primary { background: var(--purple); color: #fff; }
+.btn-outline { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+
+/* ── COVER STRIP ── */
+.cover-strip {
+  display: flex;
+  justify-content: center;
+  padding: 0 1.5rem 60px;
+}
+.cover-strip img {
+  max-width: 280px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(106,13,173,.35);
+  border: 1px solid var(--line);
+}
+
+/* ── SECTIONS ── */
+section { max-width: 960px; margin: 0 auto; padding: 60px 1.5rem; }
+section + section { border-top: 1px solid var(--line); }
+.section-label {
+  font-family: "Consolas", monospace;
+  color: var(--green);
+  letter-spacing: 3px;
+  font-size: .75rem;
+  margin-bottom: .5rem;
+}
+.section-title {
+  font-family: "Consolas", monospace;
+  color: var(--white);
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+}
+.section-body { color: var(--gray); max-width: 680px; }
+
+/* ── VOLUMES GRID ── */
+.vol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+.vol-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  transition: border-color .15s, transform .15s;
+  position: relative;
+  overflow: hidden;
+}
+.vol-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--purple);
+}
+.vol-card:hover { border-color: var(--purple-lt); transform: translateY(-2px); }
+.vol-num {
+  font-family: "Consolas", monospace;
+  color: var(--purple-lt);
+  font-size: .75rem;
+  letter-spacing: 2px;
+  margin-bottom: .4rem;
+}
+.vol-title {
+  font-family: "Consolas", monospace;
+  color: var(--white);
+  font-size: 1rem;
+  margin-bottom: .5rem;
+}
+.vol-desc { color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.vol-chapters {
+  margin-top: .8rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
+  color: var(--green);
+  font-family: "Consolas", monospace;
+}
+
+/* ── QUOTE BLOCK ── */
+.quote-block {
+  background: var(--card);
+  border-left: 4px solid var(--purple);
+  border-radius: 0 10px 10px 0;
+  padding: 24px 28px;
+  margin: 2rem 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--white);
+}
+.quote-block cite {
+  display: block;
+  margin-top: .8rem;
+  font-size: .85rem;
+  font-style: normal;
+  color: var(--muted);
+}
+
+/* ── PRINCIPLES ── */
+.principles { display: flex; flex-direction: column; gap: .8rem; margin-top: 1.4rem; }
+.principle {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+.principle-num {
+  font-family: "Consolas", monospace;
+  color: var(--purple);
+  font-size: 1.1rem;
+  min-width: 2rem;
+  padding-top: 1px;
+}
+.principle-text strong { color: var(--white); }
+.principle-text { font-size: .92rem; }
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+@media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.info-card h3 {
+  font-family: "Consolas", monospace;
+  color: var(--purple-lt);
+  font-size: .9rem;
+  margin-bottom: .6rem;
+  letter-spacing: 1px;
+}
+.info-card ul { padding-left: 1.1rem; }
+.info-card li { font-size: .9rem; margin: .3rem 0; }
+
+/* ── DISCLAIMER ── */
+.disclaimer {
+  background: var(--card);
+  border: 1px solid #d29922;
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-top: 1.4rem;
+  font-size: .9rem;
+}
+.disclaimer h3 { color: #e3b341; font-family: "Consolas", monospace; margin-bottom: .5rem; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 36px 1.5rem;
+  color: var(--muted);
+  font-size: .83rem;
+}
+footer .brand {
+  font-family: "Consolas", monospace;
+  color: var(--purple-lt);
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: .4rem;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">// THE ETHICAL OPERATOR</a>
+  <div class="nav-links">
+    <a href="#volumes">Volumes</a>
+    <a href="#principles">Approach</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">// KNOWLEDGE · INTEGRITY · SECURITY</div>
+  <h1>The Ethical Operator</h1>
+  <p class="subtitle">A Complete Path from Zero to Mastery<br>in Penetration Testing</p>
+  <p class="byline">By Gary "Holden" Schneider &nbsp;·&nbsp; First Edition &nbsp;·&nbsp; 7-Volume Series</p>
+  <div class="badge-row">
+    <span class="badge">Vol I — Foundations</span>
+    <span class="badge">Vol II — Python &amp; Bash</span>
+    <span class="badge">Vol III — Reconnaissance</span>
+    <span class="badge">Vol IV — Exploitation</span>
+    <span class="badge">Vol V — Passwords &amp; Crypto</span>
+    <span class="badge">Vol VI — Advanced Threats</span>
+    <span class="badge">Vol VII — Professional Practice</span>
+  </div>
+  <div class="btn-row">
+    <a href="#volumes" class="btn btn-primary">Explore the Series</a>
+    <a href="#about" class="btn btn-outline">About the Author</a>
+  </div>
+</div>
+
+<!-- COVER -->
+<div class="cover-strip">
+  <img src="cover.png" alt="The Ethical Operator — Book Cover">
+</div>
+
+<!-- ABOUT THE SERIES -->
+<section>
+  <div class="section-label">// WHAT THIS IS</div>
+  <h2 class="section-title">Built for the person who wants to actually do this.</h2>
+  <div class="section-body">
+    <p>
+      <strong style="color:var(--white)">The Ethical Operator</strong> is a complete, ground-up curriculum
+      in penetration testing. Written for one specific kind of reader: the person who has decided they want
+      to <em>actually do this</em> — not just read about it, not just collect certifications, but sit down
+      at a machine, run real tools against real (authorized) targets, understand what is happening at every
+      layer, and speak about it with authority.
+    </p>
+    <br>
+    <p>
+      The series assumes <strong style="color:var(--white)">nothing</strong>. If you have never opened a
+      terminal, never installed an operating system, never thought about how a network passes a packet from
+      one machine to another — you are exactly who this book was written for. We start at the floor and we
+      build, brick by brick, until you are standing on a roof you constructed yourself.
+    </p>
+  </div>
+
+  <div class="quote-block">
+    "You may only test systems that you own, or that you have explicit, written, scoped authorization to test."
+    <cite>— The first rule of this profession. There is no asterisk.</cite>
+  </div>
+</section>
+
+<!-- VOLUMES -->
+<section id="volumes">
+  <div class="section-label">// THE CURRICULUM</div>
+  <h2 class="section-title">Seven volumes. One complete path.</h2>
+  <p class="section-body">Each volume builds on the last. Each chapter opens with an analogy before any jargon. Every tool is taught from first principles: what it is, why it exists, what data it needs, and what the output is telling you.</p>
+
+  <div class="vol-grid">
+
+    <div class="vol-card">
+      <div class="vol-num">VOLUME I</div>
+      <div class="vol-title">Foundations: The Ground Floor</div>
+      <div class="vol-desc">From "I've never opened a terminal" to owning a hardened lab and understanding the network beneath it.</div>
+      <div class="vol-chapters">9 Chapters · Linux · Lab Setup · Networking</div>
+    </div>
+
+    <div class="vol-card">
+      <div class="vol-num">VOLUME II</div>
+      <div class="vol-title">The Programmer's Edge</div>
+      <div class="vol-desc">Stop running other people's tools. Start writing your own. Python and Bash for security practitioners.</div>
+      <div class="vol-chapters">7 Chapters · Python · Bash · Automation</div>
+    </div>
+
+    <div class="vol-card">
+      <div class="vol-num">VOLUME III</div>
+      <div class="vol-title">Reconnaissance &amp; Enumeration</div>
+      <div class="vol-desc">The intelligence phase. OSINT, active scanning with Nmap, service fingerprinting, and building your target model.</div>
+      <div class="vol-chapters">10 Chapters · Nmap · OSINT · Enumeration</div>
+    </div>
+
+    <div class="vol-card">
+      <div class="vol-num">VOLUME IV</div>
+      <div class="vol-title">Exploitation</div>
+      <div class="vol-desc">Turning findings into access. Metasploit, manual exploitation, web attacks, and post-exploitation fundamentals.</div>
+      <div class="vol-chapters">9 Chapters · Metasploit · Web · Post-Exploitation</div>
+    </div>
+
+    <div class="vol-card">
+      <div class="vol-num">VOLUME V</div>
+      <div class="vol-title">Passwords, Hashes &amp; Cryptography</div>
+      <div class="vol-desc">How credentials fail. Cracking methodology, hash types, offline and online attacks, and credential hygiene.</div>
+      <div class="vol-chapters">9 Chapters · Hashcat · John · Cracking</div>
+    </div>
+
+    <div class="vol-card">
+      <div class="vol-num">VOLUME VI</div>
+      <div class="vol-title">Advanced Threats &amp; Specialized Domains</div>
+      <div class="vol-desc">Wireless, Active Directory, evasion, pivoting, and the tactics used in real-world red team engagements.</div>
+      <div class="vol-chapters">5+ Chapters · AD · Wireless · Evasion</div>
+    </div>
+
+    <div class="vol-card">
+      <div class="vol-num">VOLUME VII</div>
+      <div class="vol-title">Professional Practice</div>
+      <div class="vol-desc">The full engagement lifecycle. Scoping, reporting, client communication, and building a career in offensive security.</div>
+      <div class="vol-chapters">6 Chapters · Reporting · Career · Ethics</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section id="principles">
+  <div class="section-label">// DESIGN PRINCIPLES</div>
+  <h2 class="section-title">Rules every chapter obeys.</h2>
+  <p class="section-body">These aren't style guidelines — they're structural commitments made to the reader on page one.</p>
+
+  <div class="principles">
+    <div class="principle">
+      <div class="principle-num">01</div>
+      <div class="principle-text"><strong>Assume nothing.</strong> Each concept is introduced with an analogy before any jargon.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">02</div>
+      <div class="principle-text"><strong>Every tool gets the full treatment:</strong> what it is → why it exists → what data it needs → where that data comes from → exact syntax → reading the output → what to do next.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">03</div>
+      <div class="principle-text"><strong>Lab-first, always.</strong> No technique appears before the reader has a legal place to run it.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">04</div>
+      <div class="principle-text"><strong>The "why" outweighs the "how."</strong> Commands are disposable; understanding is permanent.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">05</div>
+      <div class="principle-text"><strong>Both sides of the wire.</strong> Every offensive technique is paired with how a defender detects it.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">06</div>
+      <div class="principle-text"><strong>Visual scaffolding.</strong> Diagrams, tables, and small labeled steps carry the cognitive load.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">07</div>
+      <div class="principle-text"><strong>Professional voice.</strong> Publishable, authoritative, ethics-forward — not edgy, never a crime kit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// THE AUTHOR</div>
+  <h2 class="section-title">Gary "Holden" Schneider</h2>
+  <div class="section-body">
+    <p>
+      Gary Holden Schneider is a security practitioner and educator who built this series to be
+      the resource he wished existed when he started — a curriculum that treats the reader as an
+      intelligent adult capable of understanding <em>why</em>, not just <em>how</em>.
+    </p>
+  </div>
+
+  <div class="about-grid">
+    <div class="info-card">
+      <h3>BY THE END OF THIS SERIES YOU WILL:</h3>
+      <ul>
+        <li>Build and harden your own professional testing environment</li>
+        <li>Navigate and command Linux with confidence</li>
+        <li>Write your own tools in Python and Bash</li>
+        <li>Plan and execute a complete penetration test</li>
+        <li>Understand every tool you use at a deep level</li>
+        <li>Conduct yourself as a professional the law protects</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>SERIES DETAILS</h3>
+      <ul>
+        <li>7 volumes · 60+ chapters</li>
+        <li>Covers CompTIA → eJPT → PNPT → OSCP path</li>
+        <li>Lab-first, hands-on throughout</li>
+        <li>Offensive technique + defensive detection side-by-side</li>
+        <li>First Edition — Copyright © 2026</li>
+        <li>Original synthesis · All rights reserved</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <h3>⚠ LEGAL &amp; ETHICAL NOTICE</h3>
+    <p>
+      This book teaches offensive security for defensive purposes. You may only test systems that you own,
+      or that you have explicit, written, scoped authorization to test. Unauthorized access to computer
+      systems is a serious crime in virtually every jurisdiction. The author accepts no liability for misuse
+      of this material.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <span class="brand">// THE ETHICAL OPERATOR</span>
+  Copyright © 2026 Gary Holden Schneider · All rights reserved · Knowledge · Integrity · Security
+</footer>
+
+</body>
+</html>
