@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>GnosisOne Cybersecurity Books</title>
+    <link>https://gnosisone.github.io/TheHackersMasterGuide/</link>
+    <description>
+      Official updates for The Hacker's Master Guide and The OPSEC Master Guide.
+      New chapters, revisions, labs, tools, and cybersecurity resources.
+    </description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 25 Jun 2026 00:00:00 GMT</lastBuildDate>
+    <generator>GitHub Pages RSS</generator>
+
+    <item>
+      <title>The Hacker's Master Guide</title>
+      <link>https://gnosisone.github.io/TheHackersMasterGuide/</link>
+      <guid isPermaLink="true">
+        https://gnosisone.github.io/TheHackersMasterGuide/
+      </guid>
+      <description>
+        Learn ethical hacking, networking, Linux, web security, Active Directory,
+        penetration testing, scripting, and AI-assisted cybersecurity through
+        practical lessons and labs.
+      </description>
+      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
+      <category>Cybersecurity</category>
+      <category>Ethical Hacking</category>
+    </item>
+
+    <item>
+      <title>The OPSEC Master Guide</title>
+      <link>https://gnosisone.github.io/TheHackersMasterGuide/opsec/</link>
+      <guid isPermaLink="true">
+        https://gnosisone.github.io/TheHackersMasterGuide/opsec/
+      </guid>
+      <description>
+        Operational Security for cybersecurity professionals, privacy advocates,
+        penetration testers, and researchers. Covers anonymity, compartmentalization,
+        secure communications, infrastructure, and defensive practices.
+      </description>
+      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
+      <category>OPSEC</category>
+      <category>Privacy</category>
+    </item>
+
+    <item>
+      <title>Latest Book Updates</title>
+      <link>https://gnosisone.github.io/TheHackersMasterGuide/changelog/</link>
+      <guid isPermaLink="true">
+        https://gnosisone.github.io/TheHackersMasterGuide/changelog/
+      </guid>
+      <description>
+        Track newly added chapters, corrected content, updated screenshots,
+        code examples, and downloadable resources.
+      </description>
+      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
+      <category>Updates</category>
+    </item>
+
+  </channel>
+</rss>
